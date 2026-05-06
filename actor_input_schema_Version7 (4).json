@@ -1,0 +1,68 @@
+{
+    "title": "Input schema of the YouTube Comment \"Problem\" Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "YouTube video page URLs to scan for comments (e.g., https://www.youtube.com/watch?v=VIDEO_ID).",
+            "editor": "requestListSources",
+            "prefill": [
+                {
+                    "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+                }
+            ]
+        },
+        "maxRequestsPerCrawl": {
+            "title": "Max Requests per Crawl",
+            "type": "integer",
+            "description": "Maximum number of pages to open during a run.",
+            "default": 100
+        },
+        "scrollIterations": {
+            "title": "Comment scroll iterations",
+            "type": "integer",
+            "description": "How many times to scroll the comments section to load more comments.",
+            "default": 10
+        },
+        "dedupe": {
+            "title": "Deduplicate comments",
+            "type": "boolean",
+            "description": "If true, store seen comment hashes in Key-Value store and only save new comments.",
+            "default": true
+        },
+        "problemThreshold": {
+            "title": "Problem score threshold",
+            "type": "number",
+            "description": "Minimum heuristic score to consider a comment a 'problem' and store it.",
+            "default": 0.5
+        },
+        "authMethod": {
+            "title": "Authentication method",
+            "type": "string",
+            "description": "If you need to log in for additional comments, choose 'none', 'cookie', or 'credentials'.",
+            "default": "none",
+            "enum": ["none", "cookie", "credentials"]
+        },
+        "cookieString": {
+            "title": "Cookie string",
+            "type": "string",
+            "description": "If authMethod is 'cookie', provide session cookie string (store secrets in env on Cloud).",
+            "default": ""
+        },
+        "username": {
+            "title": "Username",
+            "type": "string",
+            "description": "If authMethod is 'credentials', username for login (placeholder).",
+            "default": ""
+        },
+        "password": {
+            "title": "Password",
+            "type": "string",
+            "description": "If authMethod is 'credentials', password for login (placeholder).",
+            "default": ""
+        }
+    },
+    "required": []
+}

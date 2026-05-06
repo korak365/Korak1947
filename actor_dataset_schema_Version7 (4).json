@@ -1,0 +1,29 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": ["videoUrl", "comment", "author", "problemScore"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "comment": {
+                        "label": "Comment",
+                        "format": "text"
+                    },
+                    "author": {
+                        "label": "Author",
+                        "format": "text"
+                    },
+                    "problemScore": {
+                        "label": "Problem score",
+                        "format": "text"
+                    }
+                }
+            }
+        }
+    }
+}

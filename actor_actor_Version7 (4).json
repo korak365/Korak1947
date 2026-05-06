@@ -1,0 +1,17 @@
+{
+    "actorSpecification": 1,
+    "name": "youtube-comment-problem-scraper",
+    "title": "YouTube Comment \"Problem\" Scraper",
+    "description": "Finds customer pain points in a competitor's video comments by detecting problem-related language.",
+    "version": "0.0",
+    "meta": {
+        "templateId": "ai-generated-actor",
+        "generatedBy": "gpt-4o"
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}
